@@ -67,7 +67,7 @@ export default function HomePage() {
              
             </div>
             <div className="stage">
-              <div className="frame-wrap">
+              <div className="frame-wrap" data-reveal style={{ "--rd": "120ms" } as CSSProperties}>
                 <Image
                   src="/discover-v3.png"
                   alt="Insyder Discover screen, Choose leads step: four companies found, each with its signal, date, sources and a score out of 100, ready to assign to a researcher."
