@@ -187,76 +187,16 @@ export default function HomePage() {
               </li>
             </ul>
           </div>
-          <div className="doc" data-reveal role="img" aria-label="Excerpt from a sample role hypothesis for a fictional contact, Helen Marsh">
-            <div aria-hidden="true">
-              <div className="doc-top">
-                <div>
-                  <span className="kick">
-                    Contact role hypothesis · sample
-                  </span>
-                  <h3>
-                    {"Helen Marsh, "}
-                    <span>
-                      Northbridge Manufacturing
-                    </span>
-                  </h3>
-                  <p className="sub">
-                    Head of IT Infrastructure · Decision maker
-                  </p>
-                </div>
-                <div className="doc-acts">
-                  <span className="mb g">
-                    Regenerate
-                  </span>
-                  <span className="mb">
-                    Export PDF
-                  </span>
-                </div>
-              </div>
-              <div className="rh-sample-scroll">
-                <div className="rh-sample-grid">
-                  <div className="sec-view" style={{ borderRight: "1px solid #DCD5C6" }}>
-                    <div className="blk">
-                      <span className="lab">
-                        Opening approach
-                      </span>
-                      <p>
-                        “I saw the Kestrel Park announcement. Which part of getting the site ready is taking most of your attention?”
-                      </p>
-                    </div>
-                  </div>
-                  <div className="sec-view" style={{ borderRight: "1px solid #DCD5C6" }}>
-                    <div className="blk">
-                      <span className="lab">
-                        Lead with
-                      </span>
-                      <p>
-                        A site network and backup design review.
-                      </p>
-                    </div>
-                    <div className="blk avoid">
-                      <span className="lab">
-                        Hold back
-                      </span>
-                      <ul>
-                        <li>
-                          A full hardware refresh proposal
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="sec-view">
-                    <div className="blk leave">
-                      <span className="lab">
-                        The question to leave them with
-                      </span>
-                      <p>
-                        “What has to be true on opening day for you to be confident the site will run?”
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div data-reveal style={{ "--rd": "120ms" } as CSSProperties}>
+            <div className="frame-wrap" style={{ overflow: "hidden", borderRadius: "14px", boxShadow: "0 24px 60px -20px rgba(0,0,0,.5)", maxWidth: "1140px", margin: "0 auto" }}>
+              <Image
+                src="/role-hypothesis.png"
+                alt="Contact Role Hypothesis for Jody Cushman, Head of Information Technology Department, Spaulding Rehabilitation Hospital Boston"
+                width={1432}
+                height={520}
+                sizes="(max-width: 1200px) 100vw, 1140px"
+                style={{ display: "block", width: "100%", height: "auto" }}
+              />
             </div>
           </div>
         </div>

@@ -154,10 +154,10 @@ export default function ContactProfilingPage() {
             <div data-reveal style={{ "--rd": "120ms" } as CSSProperties}>
               <div className="pnl" style={{ padding: "0", overflow: "hidden", background: "transparent", border: "0", boxShadow: "0 24px 60px -20px rgba(13,27,42,.15)" }}>
                 <Image
-                  src="/role-hypothesis.jpeg"
-                  alt="Contact Role Hypothesis for Gavin Lyngdoh"
-                  width={1600}
-                  height={733}
+                  src="/role-hypothesis.png"
+                  alt="Contact Role Hypothesis for Jody Cushman"
+                  width={1432}
+                  height={520}
                   sizes="(max-width: 980px) 100vw, 560px"
                   style={{ display: "block", width: "100%", height: "auto", borderRadius: "14px" }}
                 />
