@@ -81,10 +81,10 @@ export default function AccountsPage() {
             <div data-reveal style={{ "--rd": "120ms" } as CSSProperties}>
               <div className="pnl" style={{ padding: "0", overflow: "hidden", background: "transparent", border: "0", boxShadow: "0 24px 60px -20px rgba(13,27,42,.15)" }}>
                 <Image
-                  src="/accounts-watchlist.png"
+                  src="/accounts-watchlist-v2.png"
                   alt="Accounts watchlist showing target accounts sorted by priority score with tier and research status"
-                  width={1494}
-                  height={963}
+                  width={1562}
+                  height={1007}
                   sizes="(max-width: 980px) 100vw, 560px"
                   style={{ display: "block", width: "100%", height: "auto", borderRadius: "14px" }}
                 />
