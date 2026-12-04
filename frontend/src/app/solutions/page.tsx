@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import Image from "next/image";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import SolutionCards from "@/components/SolutionCards";
@@ -102,38 +104,17 @@ export default function SolutionsPage() {
                 </li>
               </ul>
             </div>
-            <div className="scn">
-              <div className="scn-h">
-                <span className="lbl" style={{ padding: "0" }}>
-                  Example
-                </span>
-                <span className="tag" style={{ margin: "0" }}>
-                  Illustrative
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Signal
-                </span>
-                <span>
-                  Five accounts entered the pipeline this week.
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Context
-                </span>
-                <span>
-                  Two accepted, one returned, two rejected with reasons.
-                </span>
-              </div>
-              <div className="scn-r q">
-                <span className="lbl">
-                  Question
-                </span>
-                <span>
-                  Which accepted accounts have no meeting booked yet?
-                </span>
+            <div data-reveal style={{ "--rd": "120ms" } as CSSProperties}>
+              <div className="pnl" style={{ padding: "0", overflow: "hidden", background: "transparent", border: "0", boxShadow: "0 24px 60px -20px rgba(13,27,42,.15)" }}>
+                <Image
+                  src="/opportunity-pipeline.png"
+                  alt="Opportunity pipeline showing accepted accounts with deal stage, owner and CRM sync status"
+                  width={1516}
+                  height={790}
+                  sizes="(max-width: 980px) 100vw, 560px"
+                  unoptimized
+                  style={{ display: "block", width: "100%", height: "auto", borderRadius: "14px" }}
+                />
               </div>
             </div>
           </div>
@@ -166,38 +147,17 @@ export default function SolutionsPage() {
                 </li>
               </ul>
             </div>
-            <div className="scn">
-              <div className="scn-h">
-                <span className="lbl" style={{ padding: "0" }}>
-                  Example
-                </span>
-                <span className="tag" style={{ margin: "0" }}>
-                  Illustrative
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Signal
-                </span>
-                <span>
-                  A logistics group opens a second distribution hub.
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Context
-                </span>
-                <span>
-                  Head of IT likely owns site standards, not budget.
-                </span>
-              </div>
-              <div className="scn-r q">
-                <span className="lbl">
-                  Question
-                </span>
-                <span>
-                  Who is specifying the new hub’s network?
-                </span>
+            <div data-reveal style={{ "--rd": "120ms" } as CSSProperties}>
+              <div className="pnl" style={{ padding: "0", overflow: "hidden", background: "transparent", border: "0", boxShadow: "0 24px 60px -20px rgba(13,27,42,.15)" }}>
+                <Image
+                  src="/work-my-tasks.png"
+                  alt="Guided Work my tasks queue showing step-by-step outreach workflow from picking a task to recording outcomes"
+                  width={2048}
+                  height={1120}
+                  sizes="(max-width: 980px) 100vw, 560px"
+                  unoptimized
+                  style={{ display: "block", width: "100%", height: "auto", borderRadius: "14px" }}
+                />
               </div>
             </div>
           </div>
@@ -230,38 +190,17 @@ export default function SolutionsPage() {
                 </li>
               </ul>
             </div>
-            <div className="scn">
-              <div className="scn-h">
-                <span className="lbl" style={{ padding: "0" }}>
-                  Example
-                </span>
-                <span className="tag" style={{ margin: "0" }}>
-                  Illustrative
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Signal
-                </span>
-                <span>
-                  A college publishes a server refresh tender.
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Context
-                </span>
-                <span>
-                  Value and timeline observed; incumbent unknown.
-                </span>
-              </div>
-              <div className="scn-r q">
-                <span className="lbl">
-                  Question
-                </span>
-                <span>
-                  Is the incumbent bidding, and who wrote the specification?
-                </span>
+            <div data-reveal style={{ "--rd": "120ms" } as CSSProperties}>
+              <div className="pnl" style={{ padding: "0", overflow: "hidden", background: "transparent", border: "0", boxShadow: "0 24px 60px -20px rgba(13,27,42,.15)" }}>
+                <Image
+                  src="/find-and-assign.png"
+                  alt="Find & assign step-by-step workflow: Find leads, Choose leads, Assign researcher, Done"
+                  width={1402}
+                  height={718}
+                  sizes="(max-width: 980px) 100vw, 560px"
+                  unoptimized
+                  style={{ display: "block", width: "100%", height: "auto", borderRadius: "14px" }}
+                />
               </div>
             </div>
           </div>
@@ -294,38 +233,17 @@ export default function SolutionsPage() {
                 </li>
               </ul>
             </div>
-            <div className="scn">
-              <div className="scn-h">
-                <span className="lbl" style={{ padding: "0" }}>
-                  Example
-                </span>
-                <span className="tag" style={{ margin: "0" }}>
-                  Illustrative
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Signal
-                </span>
-                <span>
-                  Twelve accounts accepted this month.
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Context
-                </span>
-                <span>
-                  Two matched existing CRM records; one contact had opted out.
-                </span>
-              </div>
-              <div className="scn-r q">
-                <span className="lbl">
-                  Question
-                </span>
-                <span>
-                  Did every accepted account sync with an owner?
-                </span>
+            <div data-reveal style={{ "--rd": "120ms" } as CSSProperties}>
+              <div className="pnl" style={{ padding: "0", overflow: "hidden", background: "transparent", border: "0", boxShadow: "0 24px 60px -20px rgba(13,27,42,.15)" }}>
+                <Image
+                  src="/send-to-crm.png"
+                  alt="Guided Send to CRM workflow showing how sales-accepted accounts sync to HubSpot without duplicates"
+                  width={2048}
+                  height={1254}
+                  sizes="(max-width: 980px) 100vw, 560px"
+                  unoptimized
+                  style={{ display: "block", width: "100%", height: "auto", borderRadius: "14px" }}
+                />
               </div>
             </div>
           </div>
@@ -358,38 +276,17 @@ export default function SolutionsPage() {
                 </li>
               </ul>
             </div>
-            <div className="scn">
-              <div className="scn-h">
-                <span className="lbl" style={{ padding: "0" }}>
-                  Example
-                </span>
-                <span className="tag" style={{ margin: "0" }}>
-                  Illustrative
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Signal
-                </span>
-                <span>
-                  Twelve target accounts with facility news.
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Context
-                </span>
-                <span>
-                  Three are already worked by a channel partner.
-                </span>
-              </div>
-              <div className="scn-r q">
-                <span className="lbl">
-                  Question
-                </span>
-                <span>
-                  Which are explainable enough to put forward?
-                </span>
+            <div data-reveal style={{ "--rd": "120ms" } as CSSProperties}>
+              <div className="pnl" style={{ padding: "0", overflow: "hidden", background: "transparent", border: "0", boxShadow: "0 24px 60px -20px rgba(13,27,42,.15)" }}>
+                <Image
+                  src="/workspaces.png"
+                  alt="Workspaces management view showing separate client workspaces with member and account counts"
+                  width={2048}
+                  height={688}
+                  sizes="(max-width: 980px) 100vw, 560px"
+                  unoptimized
+                  style={{ display: "block", width: "100%", height: "auto", borderRadius: "14px" }}
+                />
               </div>
             </div>
           </div>
@@ -422,38 +319,17 @@ export default function SolutionsPage() {
                 </li>
               </ul>
             </div>
-            <div className="scn">
-              <div className="scn-h">
-                <span className="lbl" style={{ padding: "0" }}>
-                  Example
-                </span>
-                <span className="tag" style={{ margin: "0" }}>
-                  Illustrative
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Signal
-                </span>
-                <span>
-                  An accepted account needs on-site fulfilment.
-                </span>
-              </div>
-              <div className="scn-r">
-                <span className="lbl">
-                  Context
-                </span>
-                <span>
-                  Reviewer prepares a handoff to the regional partner.
-                </span>
-              </div>
-              <div className="scn-r q">
-                <span className="lbl">
-                  Question
-                </span>
-                <span>
-                  Has the partner followed up by the agreed date?
-                </span>
+            <div data-reveal style={{ "--rd": "120ms" } as CSSProperties}>
+              <div className="pnl" style={{ padding: "0", overflow: "hidden", background: "transparent", border: "0", boxShadow: "0 24px 60px -20px rgba(13,27,42,.15)" }}>
+                <Image
+                  src="/partner-handoffs.png"
+                  alt="Partner handoffs showing accepted accounts prepared for external fulfilment with follow-up dates"
+                  width={1299}
+                  height={675}
+                  sizes="(max-width: 980px) 100vw, 560px"
+                  unoptimized
+                  style={{ display: "block", width: "100%", height: "auto", borderRadius: "14px" }}
+                />
               </div>
             </div>
           </div>
