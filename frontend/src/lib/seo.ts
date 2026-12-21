@@ -60,6 +60,31 @@ export function faqJsonLd(faqs: { q: string; a: string }[]) {
   };
 }
 
+/** BlogPosting structured data for an individual article. */
+export function blogPostingJsonLd(post: {
+  title: string;
+  description: string;
+  slug: string;
+  publishedAt: string;
+  updatedAt: string;
+  authorName: string;
+  coverImageUrl?: string | null;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    url: `${SITE_URL}/blog/${post.slug}`,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
+    image: post.coverImageUrl || `${SITE_URL}/opengraph-image`,
+    author: { "@type": "Person", name: post.authorName },
+    publisher: { "@id": `${SITE_URL}/#org` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog/${post.slug}` },
+  };
+}
+
 /** Renders a JSON-LD script tag. `<` is escaped so content can never close the script early. */
 export function jsonLdScript(data: object) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };

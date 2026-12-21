@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 import { SHOW_PRICING } from "@/lib/features";
+import { getAllBlogSlugs } from "@/lib/blog";
 
 // Every public page. Add new pages here.
 const pages: { path: string; priority: number }[] = [
@@ -19,10 +20,27 @@ const pages: { path: string; priority: number }[] = [
   { path: "/terms", priority: 0.2 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.map(({ path, priority }) => ({
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const staticEntries: MetadataRoute.Sitemap = pages.map(({ path, priority }) => ({
     url: `${SITE_URL}${path === "/" ? "" : path}`,
     changeFrequency: "monthly",
     priority,
   }));
+
+  const blogSlugs = await getAllBlogSlugs();
+  const blogEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/blog`,
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+    ...blogSlugs.map(({ slug, updatedAt }) => ({
+      url: `${SITE_URL}/blog/${slug}`,
+      lastModified: updatedAt ? new Date(updatedAt) : undefined,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+  ];
+
+  return [...staticEntries, ...blogEntries];
 }
