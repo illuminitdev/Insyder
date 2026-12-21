@@ -1,5 +1,33 @@
 import { Fragment, type ReactNode } from "react";
 
+export function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}
+
+export function extractHeadings(content: string): { id: string; text: string }[] {
+  const lines = (content ?? "").replace(/\r\n/g, "\n").split("\n");
+  const headings: { id: string; text: string }[] = [];
+  let inCode = false;
+  for (const line of lines) {
+    if (line.trim().startsWith("```")) {
+      inCode = !inCode;
+      continue;
+    }
+    if (inCode) continue;
+    const match = /^##\s+(.+)$/.exec(line.trim());
+    if (match) {
+      const text = match[1].replace(/[`*_]/g, "").trim();
+      const id = slugifyHeading(text);
+      if (id && text) headings.push({ id, text });
+    }
+  }
+  return headings;
+}
+
 function isSafeUrl(url: string): boolean {
   const trimmed = url.trim();
   if (trimmed.startsWith("/")) return true;
@@ -105,9 +133,9 @@ export function MarkdownContent({ content }: { content: string }) {
     if (headingMatch) {
       const level = headingMatch[1].length;
       const text = headingMatch[2].trim();
-      if (level === 1) blocks.push(<h2 key={key++}>{renderInline(text)}</h2>);
-      else if (level === 2) blocks.push(<h2 key={key++}>{renderInline(text)}</h2>);
-      else if (level === 3) blocks.push(<h3 key={key++}>{renderInline(text)}</h3>);
+      const id = slugifyHeading(text);
+      if (level <= 2) blocks.push(<h2 key={key++} id={id || undefined}>{renderInline(text)}</h2>);
+      else if (level === 3) blocks.push(<h3 key={key++} id={id || undefined}>{renderInline(text)}</h3>);
       else blocks.push(<h4 key={key++}>{renderInline(text)}</h4>);
       i++;
       continue;

@@ -10,7 +10,7 @@ import {
   getBlogPost,
   stripLeadingDuplicateTitle,
 } from "@/lib/blog";
-import { MarkdownContent } from "@/lib/markdown";
+import { MarkdownContent, extractHeadings } from "@/lib/markdown";
 import { SITE_NAME, SITE_URL, blogPostingJsonLd, jsonLdScript } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -67,6 +67,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
 
   const heroExcerpt = cleanExcerpt(post.excerpt, post.title);
   const bodyMd = stripLeadingDuplicateTitle(post.contentMd, post.title, heroExcerpt);
+  const headings = extractHeadings(bodyMd);
 
   const jsonLd = blogPostingJsonLd({
     title: post.title,
@@ -84,7 +85,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
 
       <article>
         <header className="pg-hero dk blog-post-hero">
-          <div className="w blog-narrow">
+          <div className="w blog-article-wrap">
             <Link href="/blog" className="blog-back">
               <FiArrowLeft size={15} aria-hidden="true" /> Back to all articles
             </Link>
@@ -110,25 +111,53 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
         </header>
 
         <section className="sec blog-body-sec">
-          <div className="w blog-narrow">
-            <div className="blog-sheet">
-              {post.coverImageUrl && (
-                <figure className="blog-cover">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={post.coverImageUrl} alt={post.title} />
-                </figure>
-              )}
+          <div className="w blog-article-wrap">
+            <div className={headings.length >= 2 ? "blog-article-grid" : "blog-article-single"}>
+              <div className="blog-sheet">
+                {post.coverImageUrl && (
+                  <figure className="blog-cover">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={post.coverImageUrl} alt={post.title} />
+                  </figure>
+                )}
 
-              <MarkdownContent content={bodyMd} />
+                <MarkdownContent content={bodyMd} />
 
-              {post.tags.length > 0 && (
-                <div className="blog-post-tags" aria-label="Article topics">
-                  {post.tags.map((tag) => (
-                    <Link key={tag} href={`/blog?tag=${encodeURIComponent(tag)}`} className="blog-tag">
-                      #{tag}
+                {post.tags.length > 0 && (
+                  <div className="blog-post-tags" aria-label="Article topics">
+                    {post.tags.map((tag) => (
+                      <Link key={tag} href={`/blog?tag=${encodeURIComponent(tag)}`} className="blog-tag">
+                        #{tag}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {headings.length >= 2 && (
+                <aside className="blog-sidebar" aria-label="Article navigation">
+                  <nav className="blog-toc" aria-label="In this article">
+                    <span className="kick">In this article</span>
+                    <ol className="blog-toc-list">
+                      {headings.map((h) => (
+                        <li key={h.id}>
+                          <a href={`#${h.id}`}>{h.text}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+
+                  <div className="blog-side-cta dk">
+                    <span className="kick">Insyder</span>
+                    <h3>Turn signals like this into pipeline.</h3>
+                    <p>
+                      Discover accounts showing buying signals, see the evidence and brief your team automatically.
+                    </p>
+                    <Link className="btn b-hi" href="/demo" style={{ width: "100%", minHeight: "42px" }}>
+                      Book a demo
                     </Link>
-                  ))}
-                </div>
+                  </div>
+                </aside>
               )}
             </div>
           </div>
