@@ -103,6 +103,9 @@ export default function Header() {
           <Link href="/solutions" className={pathname === "/solutions" ? "cur" : undefined} aria-current={cur("/solutions")}>
             Solutions by Teams
           </Link>
+          <Link href="/blog" className={pathname.startsWith("/blog") ? "cur" : undefined} aria-current={pathname.startsWith("/blog") ? "page" : undefined}>
+            Blog
+          </Link>
           {SHOW_PRICING && (
             <Link href="/pricing" className={pathname.startsWith("/pricing") ? "cur" : undefined} aria-current={cur("/pricing")}>
               Pricing
@@ -138,6 +141,7 @@ export default function Header() {
           </Link>
         ))}
         <Link className="ml" href="/solutions" aria-current={cur("/solutions")}>Solutions by Teams</Link>
+        <Link className="ml" href="/blog" aria-current={pathname.startsWith("/blog") ? "page" : undefined}>Blog</Link>
         {SHOW_PRICING && <Link className="ml" href="/pricing" aria-current={cur("/pricing")}>Pricing</Link>}
         <a className="btn b-ln" href={PORTAL_LOGIN_URL} target="_blank" rel="noopener noreferrer">Sign in</a>
         <Link className="btn b-hi" href="/demo" style={{ marginTop: "6px" }}>Book a demo</Link>

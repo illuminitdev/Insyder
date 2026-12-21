@@ -10,6 +10,7 @@ const groups: { title: string; links: { href: string; label: string }[] }[] = [
     title: "Company",
     links: [
       { href: "/about", label: "About" },
+      { href: "/blog", label: "Blog" },
       ...(SHOW_PRICING ? [{ href: "/pricing", label: "Pricing" }] : []),
       { href: "/demo", label: "Book a demo" },
     ],
