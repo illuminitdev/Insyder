@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 import { SHOW_PRICING } from "@/lib/features";
 import { getAllBlogSlugs } from "@/lib/blog";
+import { getResources } from "@/lib/resources";
 
 // Every public page. Add new pages here.
 const pages: { path: string; priority: number }[] = [
@@ -27,7 +28,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
-  const blogSlugs = await getAllBlogSlugs();
+  const [blogSlugs, guidesRes, signalsRes] = await Promise.all([
+    getAllBlogSlugs(),
+    getResources({ type: "guide", limit: 50 }),
+    getResources({ type: "signal", limit: 50 }),
+  ]);
+
   const blogEntries: MetadataRoute.Sitemap = [
     {
       url: `${SITE_URL}/blog`,
@@ -42,5 +48,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  return [...staticEntries, ...blogEntries];
+  const resourceEntries: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/guides`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/signals`, changeFrequency: "weekly", priority: 0.8 },
+    ...guidesRes.items.map((item) => ({
+      url: `${SITE_URL}/guides/${item.slug}`,
+      lastModified: item.publishedAt ? new Date(item.publishedAt) : undefined,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...signalsRes.items.map((item) => ({
+      url: `${SITE_URL}/signals/${item.slug}`,
+      lastModified: item.publishedAt ? new Date(item.publishedAt) : undefined,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
+  return [...staticEntries, ...blogEntries, ...resourceEntries];
 }
