@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { FiAlertCircle, FiCheckCircle, FiDownload, FiFileText, FiMail } from "react-icons/fi";
-import type { ResourceFieldOption, ResourceFormField } from "@/lib/resources";
+import { getFileFormatLabel, type ResourceFieldOption, type ResourceFormField } from "@/lib/resources";
 
 interface NormalizedField {
   key: string;
@@ -88,6 +88,7 @@ export default function ResourceRequestForm({
   formFieldsJson,
 }: Props) {
   const fields = useMemo(() => normalizeFields(formFieldsJson), [formFieldsJson]);
+  const formatLabel = getFileFormatLabel(fileName);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const msgRef = useRef<HTMLDivElement>(null);
 
@@ -195,7 +196,9 @@ export default function ResourceRequestForm({
           <div className="res-download-file">
             <FiFileText size={20} aria-hidden="true" />
             <div>
-              <strong>{fileName}</strong>
+              <strong>
+                {formatLabel} {resourceType === "signal" ? "Signal" : "Guide"}
+              </strong>
               {fileSizeText && <span>File size: {fileSizeText}</span>}
             </div>
           </div>
