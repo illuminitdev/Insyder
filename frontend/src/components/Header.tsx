@@ -5,17 +5,24 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FiChevronDown, FiMenu, FiX } from "react-icons/fi";
 import Logo from "./Logo";
-import { PORTAL_LOGIN_URL, productLinks } from "./nav";
+import { PORTAL_LOGIN_URL, productLinks, resourceLinks } from "./nav";
 import { SHOW_PRICING } from "@/lib/features";
 
 export default function Header() {
   const pathname = usePathname();
   const [ddOpen, setDdOpen] = useState(false);
+  const [resOpen, setResOpen] = useState(false);
   const [mobOpen, setMobOpen] = useState(false);
   const ddRef = useRef<HTMLDivElement>(null);
   const ddBtn = useRef<HTMLButtonElement>(null);
+  const resRef = useRef<HTMLDivElement>(null);
+  const resBtn = useRef<HTMLButtonElement>(null);
 
   const onProduct = productLinks.some((l) => l.href === pathname);
+  const onResources =
+    pathname.startsWith("/guides") ||
+    pathname.startsWith("/signals") ||
+    pathname.startsWith("/resources");
   const cur = (href: string) => (pathname === href ? "page" : undefined);
 
   // close menus on navigation
@@ -23,6 +30,7 @@ export default function Header() {
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setDdOpen(false);
+    setResOpen(false);
     setMobOpen(false);
   }
 
@@ -30,6 +38,7 @@ export default function Header() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (ddRef.current && !ddRef.current.contains(e.target as Node)) setDdOpen(false);
+      if (resRef.current && !resRef.current.contains(e.target as Node)) setResOpen(false);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -39,6 +48,9 @@ export default function Header() {
   useEffect(() => {
     if (ddOpen) ddRef.current?.querySelector<HTMLAnchorElement>(".dd-m a")?.focus();
   }, [ddOpen]);
+  useEffect(() => {
+    if (resOpen) resRef.current?.querySelector<HTMLAnchorElement>(".dd-m a")?.focus();
+  }, [resOpen]);
 
   // lock background scroll when mobile menu is open
   useEffect(() => {
@@ -86,6 +98,7 @@ export default function Header() {
               aria-controls="dd-product"
               onClick={(e) => {
                 e.stopPropagation();
+                setResOpen(false);
                 setDdOpen((o) => !o);
               }}
             >
@@ -103,6 +116,42 @@ export default function Header() {
           <Link href="/solutions" className={pathname === "/solutions" ? "cur" : undefined} aria-current={cur("/solutions")}>
             Solutions by Teams
           </Link>
+          <div
+            className="dd"
+            ref={resRef}
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && resOpen) {
+                setResOpen(false);
+                resBtn.current?.focus();
+              }
+            }}
+            onBlur={(e) => {
+              if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setResOpen(false);
+            }}
+          >
+            <button
+              ref={resBtn}
+              type="button"
+              className={`dd-b${onResources ? " cur" : ""}`}
+              aria-expanded={resOpen}
+              aria-controls="dd-resources"
+              onClick={(e) => {
+                e.stopPropagation();
+                setDdOpen(false);
+                setResOpen((o) => !o);
+              }}
+            >
+              Resources <FiChevronDown size={12} aria-hidden="true" />
+            </button>
+            <div className="dd-m dd-m-sm" id="dd-resources" hidden={!resOpen}>
+              {resourceLinks.map((l) => (
+                <Link key={l.href} href={l.href} aria-current={pathname.startsWith(l.href) ? "page" : undefined}>
+                  <b>{l.label}</b>
+                  <span>{l.desc}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
           <Link href="/blog" className={pathname.startsWith("/blog") ? "cur" : undefined} aria-current={pathname.startsWith("/blog") ? "page" : undefined}>
             Blog
           </Link>
@@ -141,6 +190,12 @@ export default function Header() {
           </Link>
         ))}
         <Link className="ml" href="/solutions" aria-current={cur("/solutions")}>Solutions by Teams</Link>
+        <span className="grp">Resources</span>
+        {resourceLinks.map((l) => (
+          <Link key={l.href} className="sub" href={l.href} aria-current={pathname.startsWith(l.href) ? "page" : undefined}>
+            {l.label}
+          </Link>
+        ))}
         <Link className="ml" href="/blog" aria-current={pathname.startsWith("/blog") ? "page" : undefined}>Blog</Link>
         {SHOW_PRICING && <Link className="ml" href="/pricing" aria-current={cur("/pricing")}>Pricing</Link>}
         <a className="btn b-ln" href={PORTAL_LOGIN_URL} target="_blank" rel="noopener noreferrer">Sign in</a>

@@ -7,5 +7,10 @@ export const productLinks = [
   { href: "/outreach", label: "Outreach", desc: "Tasks, drafts and handoffs that carry the account’s context." },
 ];
 
+export const resourceLinks = [
+  { href: "/guides", label: "Free Guides", desc: "Guides on finding and reaching buyers." },
+  { href: "/signals", label: "Free Signals", desc: "Sample buying signals ready to download." },
+];
+
 /** Login page of the Insyder portal app (separate repo: insyder-portal). */
 export const PORTAL_LOGIN_URL = `${(process.env.NEXT_PUBLIC_PORTAL_URL ?? "http://localhost:3000").replace(/\/$/, "")}/login`;
