@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FiArrowLeft, FiFileText, FiZap } from "react-icons/fi";
 import ResourceRequestForm from "@/components/ResourceRequestForm";
-import { formatFileSize, formatResourceDate, type ResourceDetail } from "@/lib/resources";
+import { formatFileSize, formatResourceDate, getFileFormatLabel, type ResourceDetail } from "@/lib/resources";
 
 interface Props {
   resource: ResourceDetail;
@@ -12,6 +12,7 @@ export default function ResourceDetailView({ resource }: Props) {
   const backHref = isGuide ? "/guides" : "/signals";
   const backLabel = isGuide ? "Back to Free Guides" : "Back to Free Signals";
   const sizeText = formatFileSize(resource.fileSize);
+  const formatLabel = getFileFormatLabel(resource.fileName);
   const dateText = formatResourceDate(resource.publishedAt);
 
   return (
@@ -51,9 +52,11 @@ export default function ResourceDetailView({ resource }: Props) {
                 <FiFileText size={22} aria-hidden="true" />
               </div>
               <div>
-                <strong>{resource.fileName}</strong>
+                <strong>
+                  {formatLabel}
+                  {sizeText ? ` · ${sizeText}` : ""}
+                </strong>
                 <span>
-                  {sizeText ? `${sizeText} · ` : ""}
                   Instant download &amp; email delivery after submitting the form
                 </span>
               </div>
