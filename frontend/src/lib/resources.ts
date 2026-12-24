@@ -128,3 +128,10 @@ export function formatResourceDate(iso?: string | null): string {
     year: "numeric",
   }).format(d);
 }
+
+export function getFileFormatLabel(fileName?: string | null): string {
+  const clean = (fileName ?? "").trim();
+  const dot = clean.lastIndexOf(".");
+  if (dot <= 0 || dot === clean.length - 1) return "Document";
+  return clean.slice(dot + 1).toUpperCase();
+}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FiArrowRight, FiFileText, FiZap } from "react-icons/fi";
-import { formatFileSize, formatResourceDate, type ResourceSummary, type ResourceType } from "@/lib/resources";
+import { formatFileSize, formatResourceDate, getFileFormatLabel, type ResourceSummary, type ResourceType } from "@/lib/resources";
 
 interface Props {
   type: ResourceType;
@@ -110,6 +110,7 @@ export default function ResourcesListingView({
               <div className="blog-grid">
                 {items.map((item) => {
                   const detailHref = `${basePath}/${item.slug}`;
+                  const formatLabel = getFileFormatLabel(item.fileName);
                   const sizeText = formatFileSize(item.fileSize);
                   const dateText = formatResourceDate(item.publishedAt);
 
@@ -118,7 +119,7 @@ export default function ResourcesListingView({
                       {item.coverImageUrl ? (
                         <Link href={detailHref} className="blog-thumb" tabIndex={-1} aria-hidden="true">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={item.coverImageUrl} alt="" />
+                          <img src={item.coverImageUrl} alt={item.title} />
                         </Link>
                       ) : (
                         <Link href={detailHref} className="res-thumb-fallback" tabIndex={-1} aria-hidden="true">
@@ -140,10 +141,12 @@ export default function ResourcesListingView({
                         {item.description && <p className="blog-card-excerpt">{item.description}</p>}
 
                         <div className="blog-card-foot">
-                          <span className="res-file-meta" title={item.fileName}>
+                          <span className="res-file-meta">
                             <FiFileText size={14} aria-hidden="true" style={{ flexShrink: 0 }} />
-                            <span className="res-file-name">{item.fileName}</span>
-                            {sizeText && <span className="res-file-size">· {sizeText}</span>}
+                            <span className="res-file-size">
+                              {formatLabel}
+                              {sizeText ? ` · ${sizeText}` : ""}
+                            </span>
                           </span>
                           <Link href={detailHref} className="blog-read">
                             Get {isGuide ? "guide" : "signal"} <FiArrowRight size={14} aria-hidden="true" />
